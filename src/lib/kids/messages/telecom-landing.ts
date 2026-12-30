@@ -273,5 +273,13 @@ export const telecomLandingMessages = {
       title: 'أول سؤال صغير... بداية اهتمام كبير',
       cta: 'اطلب تفاصيل الكورس',
     },
+    brickFaxLab: {
+      badge: 'مختبر تفاعلي كامل',
+      title: 'لاب فاكس المكعبات',
+      subtitle: 'جرّب ترسل صورة بالمكعبات والصفارات تحت البحر في 6 جولات تفاعلية مع نجوم وشهادة!',
+      iframeTitle: 'لاب فاكس المكعبات التفاعلي للأطفال',
+      fullscreen: 'ملء الشاشة',
+      exitFullscreen: 'تصغير الشاشة',
+    },
   },
 } as const;

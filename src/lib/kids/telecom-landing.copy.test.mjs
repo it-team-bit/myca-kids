@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
+import path from 'node:path';
 import test from 'node:test';
 
 registerHooks({
@@ -68,4 +70,24 @@ test('the three FAQ answers answer directly instead of sending the visitor to th
   assert.match(device.answer, /لابتوب|كمبيوتر|تابلت/);
   assert.match(device.answer, /إنترنت/);
   assert.match(fit.answer, /6 إلى 12/);
+});
+
+test('the telecom landing omits the footer and embeds the brick fax lab after the interactive stations', () => {
+  const root = path.resolve(import.meta.dirname, '../../..');
+  const landingSource = readFileSync(
+    path.join(root, 'src/components/kids/landing/telecom/TelecomHomeLandingPage.tsx'),
+    'utf8',
+  );
+  const proxySource = readFileSync(path.join(root, 'src/proxy.ts'), 'utf8');
+
+  assert.doesNotMatch(landingSource, /TelecomFooter/);
+  const aboutIndex = landingSource.indexOf('id="about-course"');
+  const labIndex = landingSource.indexOf('id="brick-fax-lab"');
+  const planIndex = landingSource.indexOf('id="plan"');
+  assert.ok(aboutIndex > 0 && labIndex > aboutIndex && planIndex > labIndex);
+  assert.match(landingSource, /\/labs\/brick-fax-lab\.html/);
+  assert.match(proxySource, /labs\/brick-fax-lab\\\\\.html/);
+  assert.equal(m.home.brickFaxLab.title, 'لاب فاكس المكعبات');
+  assert.ok(m.home.brickFaxLab.fullscreen.length > 0);
+  assert.ok(m.home.brickFaxLab.exitFullscreen.length > 0);
 });

@@ -11,7 +11,15 @@ function subscribeFullscreen(onChange: () => void) {
   return () => document.removeEventListener('fullscreenchange', onChange);
 }
 
-export function LabFrame({ src, title, labels }: { src: string; title: string; labels: LearnLabels['lesson'] }) {
+export function LabFrame({
+  src,
+  title,
+  labels,
+}: {
+  src: string;
+  title: string;
+  labels: Pick<LearnLabels['lesson'], 'fullscreen' | 'exitFullscreen'>;
+}) {
   const rootRef = useRef<HTMLDivElement>(null);
   const canFullscreen = useSyncExternalStore(noSubscribe, () => document.fullscreenEnabled === true, () => false);
   const isFullscreen = useSyncExternalStore(
