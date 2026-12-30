@@ -91,3 +91,14 @@ test('the telecom landing omits the footer and embeds the brick fax lab after th
   assert.ok(m.home.brickFaxLab.fullscreen.length > 0);
   assert.ok(m.home.brickFaxLab.exitFullscreen.length > 0);
 });
+
+test('the floating actions stack vertically on mobile so they never overlap the chat widget or hide WhatsApp', () => {
+  const root = path.resolve(import.meta.dirname, '../../..');
+  const floatingSource = readFileSync(
+    path.join(root, 'src/components/kids/landing/telecom/TelecomFloatingActions.tsx'),
+    'utf8',
+  );
+
+  assert.match(floatingSource, /flex-col items-start/);
+  assert.match(floatingSource, /sm:flex-row sm:items-center/);
+});
