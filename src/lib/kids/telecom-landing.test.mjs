@@ -24,10 +24,13 @@ const {
   isRouteEdgeActive,
   miniDemoSelectionLine,
   nextIncompleteStation,
+  pageScrollProgress,
   nextRouteCandidates,
   sanitizeKidMessage,
   telecomRegistrationSchema,
   textToSignalRows,
+  FLOATS_REVEAL_AFTER,
+  TELECOM_LAUNCHER_OFFSET_Y,
 } = await import('./telecom-landing.ts');
 
 hooks.deregister();
@@ -236,4 +239,19 @@ test('buildTelecomWhatsAppHref builds a safe wa.me link with kids message and pa
     decodeURIComponent(customHref.split('?text=')[1] ?? ''),
     'رسالة مخصصة',
   );
+});
+
+test('pageScrollProgress reports the share of the page scrolled and stays between 0 and 1', () => {
+  assert.equal(pageScrollProgress(0, 2000, 500), 0);
+  assert.equal(pageScrollProgress(450, 2000, 500), FLOATS_REVEAL_AFTER);
+  assert.equal(pageScrollProgress(1500, 2000, 500), 1);
+  assert.equal(pageScrollProgress(5000, 2000, 500), 1);
+  assert.equal(pageScrollProgress(-40, 2000, 500), 0);
+  assert.equal(pageScrollProgress(300, 500, 500), 0);
+  assert.equal(pageScrollProgress(300, 400, 500), 0);
+});
+
+test('the assistant launcher offset stays inside the widget accepted range', () => {
+  assert.ok(TELECOM_LAUNCHER_OFFSET_Y > 20);
+  assert.ok(TELECOM_LAUNCHER_OFFSET_Y <= 200);
 });

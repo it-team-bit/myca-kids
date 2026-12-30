@@ -212,3 +212,23 @@ export function buildTelecomWhatsAppHref(options?: {
 
   return `https://wa.me/${TELECOM_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
+
+export const FLOATS_REVEAL_AFTER = 0.3;
+
+const FLOAT_BOTTOM_OFFSET = 20;
+const FLOAT_CTA_HEIGHT = 36;
+const FLOAT_WHATSAPP_SIZE = 44;
+const FLOAT_GAP = 8;
+
+export const TELECOM_LAUNCHER_OFFSET_Y =
+  FLOAT_BOTTOM_OFFSET + FLOAT_CTA_HEIGHT + FLOAT_GAP + FLOAT_WHATSAPP_SIZE + FLOAT_GAP;
+
+export function pageScrollProgress(
+  scrollY: number,
+  scrollHeight: number,
+  viewportHeight: number,
+): number {
+  const scrollable = scrollHeight - viewportHeight;
+  if (!(scrollable > 0)) return 0;
+  return Math.min(1, Math.max(0, scrollY / scrollable));
+}

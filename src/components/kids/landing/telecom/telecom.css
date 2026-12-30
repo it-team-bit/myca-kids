@@ -226,3 +226,32 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Telecom landing floats: the register CTA shows from the first screen; the WhatsApp
+   float and the assistant launcher wait until the visitor is 30% down the page, and on
+   phones the three sit in one column at the start corner. */
+.telecom-float-cta {
+  min-height: 36px;
+  padding-inline: 14px;
+  font-size: 13px;
+}
+
+[data-telecom-float-late] {
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+@media (min-width: 640px) {
+  .telecom-float-cta {
+    min-height: 44px;
+    padding-inline: 24px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 639px) {
+  html[data-telecom-floats]:not([data-telecom-floats-ready]) [data-telecom-float-late],
+  html[data-telecom-floats]:not([data-telecom-floats-ready]) relay-widget {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+}
