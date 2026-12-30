@@ -8,6 +8,11 @@ const LAB = '/labs/little-signal.html';
 test('a relative lab path stays on this site', () => {
   assert.equal(labPath(LAB, SITES), LAB);
   assert.equal(labPath('labs/little-signal.html', SITES), LAB);
+  assert.equal(labPath('/labs/brick-fax-lab.html', SITES), '/labs/brick-fax-lab.html');
+  assert.equal(
+    labPath('https://kids.my-communication.com/labs/brick-fax-lab.html', SITES),
+    '/labs/brick-fax-lab.html',
+  );
 });
 
 test('a lab saved with either site address opens from this site', () => {

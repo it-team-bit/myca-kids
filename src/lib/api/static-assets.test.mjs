@@ -40,6 +40,8 @@ test('a file from public/ is served as cacheable and never as private', async ()
 
 test('only a lab may be framed, and only by this site', async () => {
   assert.equal((await configuredHeaders('/labs/little-signal.html'))['x-frame-options'], 'SAMEORIGIN');
+  assert.equal((await configuredHeaders('/labs/brick-fax-lab.html'))['x-frame-options'], 'SAMEORIGIN');
+  assert.equal((await configuredHeaders('/labs/brick-fax-lab.html'))['cache-control'], STATIC_ASSET_CACHE);
   assert.equal((await configuredHeaders('/kids'))['x-frame-options'], 'DENY');
 });
 

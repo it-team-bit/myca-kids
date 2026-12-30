@@ -20,4 +20,5 @@ test('every public file the code names is shipped', () => {
 
 test('the labs that lessons link to from the database are shipped', () => {
   assert.ok(existsSync(path.join(ROOT, 'public/labs/little-signal.html')));
+  assert.ok(existsSync(path.join(ROOT, 'public/labs/brick-fax-lab.html')));
 });
