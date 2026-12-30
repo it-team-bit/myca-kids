@@ -23,7 +23,6 @@ import {
   type MiniDemoValidation,
   type StationNumber,
 } from '@/lib/kids/telecom-landing';
-import { LabFrame } from '@/components/learn/player/lab-frame';
 import { CalloutBanner, RegistrationSection } from './EnrollmentAndRegistration';
 import { StationFour, StationOne, StationThree, StationTwo } from './StationCards';
 import { DEFAULT_TELECOM_COURSE_OFFER, type TelecomCourseOffer } from './TelecomCourseOffer';
@@ -524,38 +523,6 @@ export function TelecomHomeLandingPage({
           onGoToStation={handleSelectStation}
           onGoToRegistration={() => scrollToElement('register')}
         />
-      </section>
-
-      <section
-        id="brick-fax-lab"
-        className="scroll-mt-24 bg-[var(--brand-100)]/60 py-12 lg:py-16"
-      >
-        <div className="kids-frame kids-frame--wide flex flex-col gap-6">
-          <div className="flex flex-col items-center gap-2 text-center">
-            <span className="inline-flex min-h-[32px] items-center rounded-full bg-[var(--brand-200)] px-4 text-xs font-extrabold text-[var(--neutral-950)]">
-              {m.home.brickFaxLab.badge}
-            </span>
-            <HeadingSparkles>
-              <h2 className="text-[length:var(--font-size-h2)] font-extrabold text-[var(--neutral-950)]">
-                {m.home.brickFaxLab.title}
-              </h2>
-            </HeadingSparkles>
-            <p className="max-w-2xl text-sm text-muted-foreground md:text-base">
-              {m.home.brickFaxLab.subtitle}
-            </p>
-          </div>
-
-          <div className="flex h-[760px] flex-col overflow-hidden rounded-[var(--radius-2xl)] border border-[var(--neutral-200)] bg-card p-3 shadow-sm sm:h-[820px] sm:p-4 lg:h-[800px]">
-            <LabFrame
-              src="/labs/brick-fax-lab.html"
-              title={m.home.brickFaxLab.iframeTitle}
-              labels={{
-                fullscreen: m.home.brickFaxLab.fullscreen,
-                exitFullscreen: m.home.brickFaxLab.exitFullscreen,
-              }}
-            />
-          </div>
-        </div>
       </section>
 
       <section id="plan" className="kids-frame kids-frame--wide scroll-mt-24 py-12 lg:py-16">

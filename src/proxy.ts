@@ -141,6 +141,6 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
 
 export const config = {
   matcher: [
-    '/((?!api/|_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|labs/little-signal\\.html|labs/brick-fax-lab\\.html|.*\\.(?:css|js|mjs|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|otf|txt|xml|json|webmanifest|pdf|mp4|webm|mp3|m4a|wasm)$).*)',
+    '/((?!api/|_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|labs/little-signal\\.html|.*\\.(?:css|js|mjs|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|otf|txt|xml|json|webmanifest|pdf|mp4|webm|mp3|m4a|wasm)$).*)',
   ],
 };
