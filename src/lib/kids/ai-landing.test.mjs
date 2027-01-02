@@ -27,6 +27,7 @@ const {
 } = await import('./ai-landing.ts');
 const { kidsAiLandingHref } = await import('./routing.ts');
 const { isLandingPath } = await import('../../components/popups/isLandingPath.ts');
+const { aiLandingMessages } = await import('./messages/ai-landing.ts');
 
 test('kidsAiLandingHref resolves to /kids/landing/ai-for-kids and is recognized as a landing path', () => {
   const href = kidsAiLandingHref();
@@ -142,4 +143,14 @@ test('AI registration opens in-page checkout lazily and floating actions stack v
   assert.match(regSource, /writeSignupPrefill/);
   assert.match(floatSource, /flex-col items-start/);
   assert.match(floatSource, /sm:flex-row sm:items-center/);
+
+  const pageSource = fs.readFileSync(
+    path.resolve('src/components/kids/landing/ai-for-kids/AiHomeLandingPage.tsx'),
+    'utf8',
+  );
+  assert.doesNotMatch(pageSource, /ctaClassName="ai-btn/);
+  assert.equal(
+    aiLandingMessages.faq.items[1]?.answer,
+    'لا، ما يحتاج أي معرفة سابقة. الكورس يبدأ من الصفر ويشرح المفاهيم الأولى بطريقة بسيطة تناسب الأطفال من 6 إلى 12 سنة.',
+  );
 });

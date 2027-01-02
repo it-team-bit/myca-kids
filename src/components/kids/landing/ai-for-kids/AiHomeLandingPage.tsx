@@ -395,7 +395,7 @@ export function AiHomeLandingPage({ course = DEFAULT_AI_COURSE_OFFER }: AiHomeLa
       <LandingFloatingActions
         ctaLabel={m.floating.registerCta}
         whatsappHref={buildAiWhatsAppHref({ pagePath: pathname })}
-        ctaClassName="ai-btn ai-btn--primary min-h-[44px] px-4 text-xs font-extrabold shadow-lg sm:min-h-[48px] sm:px-5 sm:text-sm"
+        ctaClassName="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[var(--ai-yellow-500)] px-4 text-xs font-extrabold text-[var(--ai-on-yellow)] shadow-lg transition-transform duration-200 hover:scale-105 sm:min-h-[48px] sm:px-5 sm:text-sm"
         whatsappBgClassName="bg-[var(--ai-wa)] focus-visible:outline-[var(--ai-wa)]"
         whatsappRingClassName="bg-[var(--ai-wa)] animate-ping opacity-30"
         whatsappAriaLabel={m.floating.whatsappAriaLabel}

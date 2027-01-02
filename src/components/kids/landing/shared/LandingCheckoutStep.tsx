@@ -1,5 +1,6 @@
 'use client';
 
+import { useQueryClient } from '@tanstack/react-query';
 import { ArrowRight, CheckCircle2, KeyRound, RefreshCw } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { CheckoutPanel } from '@/components/checkout/CheckoutPanel';
@@ -13,7 +14,8 @@ import {
 import { clientHttp } from '@/lib/api/http';
 import { telecomLandingMessages as m } from '@/lib/kids/messages/telecom-landing';
 import { splitName } from '@/lib/landing/registration';
-import { useInvalidateMe, useMe } from '@/lib/session';
+import { clearSignupPrefill, sessionStore } from '@/lib/landing/signupPrefill';
+import { meQueryKey, useInvalidateMe, useMe } from '@/lib/session';
 
 export interface LandingCheckoutRegistrant {
   parentName: string;
@@ -46,6 +48,7 @@ export function LandingCheckoutStep({
 }: LandingCheckoutStepProps) {
   const { data: me, isPending: meLoading } = useMe();
   const invalidateMe = useInvalidateMe();
+  const queryClient = useQueryClient();
 
   const [phase, setPhase] = useState<AuthPhase>('preparing');
   const [otpCode, setOtpCode] = useState('');
@@ -64,7 +67,7 @@ export function LandingCheckoutStep({
     async function prepareAccount() {
       const { firstName, lastName } = splitName(registrant.parentName);
       try {
-        await signUpWithPasswordSetup(
+        const created = await signUpWithPasswordSetup(
           clientHttp,
           {
             email: registrant.email,
@@ -74,7 +77,12 @@ export function LandingCheckoutStep({
           },
           { deferWelcome: true },
         );
-        await invalidateMe();
+        if (created.signedIn) {
+          clearSignupPrefill(sessionStore());
+          await queryClient.refetchQueries({ queryKey: meQueryKey });
+        } else {
+          await invalidateMe();
+        }
         if (!cancelled) setPhase('ready');
       } catch (error: unknown) {
         if (cancelled) return;
@@ -91,7 +99,7 @@ export function LandingCheckoutStep({
     return () => {
       cancelled = true;
     };
-  }, [me, meLoading, registrant.email, registrant.parentName, registrant.phone, invalidateMe]);
+  }, [me, meLoading, registrant.email, registrant.parentName, registrant.phone, invalidateMe, queryClient]);
 
   const handleVerifyOtp = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
