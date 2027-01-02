@@ -38,6 +38,10 @@ export function kidsTelecomAboutHref(): string {
   return `${kidsTelecomLandingHref()}/about`;
 }
 
+export function kidsAiLandingHref(): string {
+  return kidsLandingHref('ai-for-kids');
+}
+
 export function subtreeIds(nodes: readonly CategoryNode[], rootId: string): Set<string> {
   const ids = new Set<string>();
 

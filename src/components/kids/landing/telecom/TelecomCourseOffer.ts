@@ -1,13 +1,6 @@
-import type { Money } from '@/lib/api';
+import type { KidsLandingCourseOffer } from '@/lib/kids/landing-course';
 
-export interface TelecomCourseOffer {
-  id: string | null;
-  slug: string;
-  title: string;
-  price: Money;
-  thumbnailUrl: string | null;
-  isEnrollmentOpen: boolean;
-}
+export type TelecomCourseOffer = KidsLandingCourseOffer;
 
 export const DEFAULT_TELECOM_COURSE_SLUG = 'telecom-for-kids';
 
